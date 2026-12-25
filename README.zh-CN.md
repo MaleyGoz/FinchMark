@@ -54,9 +54,20 @@ FinchMark 希望延续这份初衷，让 Markdown 更易编辑。
 
 ## 下载与使用
 
-前往 [Releases](https://github.com/MaleyGoz/FinchMark/releases) 下载对应平台（Windows / macOS / Linux）的安装包即可使用。
+前往 [Releases](https://github.com/MaleyGoz/FinchMark/releases) 下载对应平台的安装包即可使用。
 
-详细使用说明（如 `.mdz` 格式、Stack 清单、RTL 支持、快捷键等）请查看应用内「功能指南」。
+### 安装指南
+
+* **Windows**：下载 `.exe` 或 `.msi` 安装包，双击运行完成安装。
+* **macOS**：下载 `.dmg` 文件，打开后将 **FinchMark** 拖入 `Applications`（应用程序）文件夹。
+  > **首次打开提醒**：本项目暂未进行 Apple 开发者签名，首次启动时若提示“已损坏”或“无法验证开发者”，属系统正常拦截。可任选以下方式处理：
+  > 1. **系统设置**：前往 **系统设置 → 隐私与安全性**，在安全提示处点击 **仍要打开**。
+  > 2. **终端修复**：打开终端执行以下命令（输入密码时无回显，输入后回车）：
+  >    ```bash
+  >    sudo xattr -cr /Applications/FinchMark.app
+  >    ```
+
+详细使用说明（如 `.mdz` 打包、Stack 清单、RTL 支持、快捷键等）请查看应用内 **功能指南**。
 
 ## 隐私与安全
 
