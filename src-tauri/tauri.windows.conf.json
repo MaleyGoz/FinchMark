@@ -1,0 +1,61 @@
+{
+    "mainBinaryName": "FinchMark",
+    "bundle": {
+        "resources": {
+            "icons/markdown.ico": "markdown.ico",
+            "icons/markdownZIP.ico": "markdownZIP.ico"
+        },
+        "fileAssociations": [
+            {
+                "ext": [
+                    "md",
+                    "markdown"
+                ],
+                "name": "Markdown Document",
+                "description": "Markdown text file",
+                "role": "Editor",
+                "mimeType": "text/markdown",
+                "rank": "Default"
+            },
+            {
+                "ext": [
+                    "mdz"
+                ],
+                "name": "FinchMark Document Archive",
+                "description": "ZIP archive containing a Markdown document and its assets folder",
+                "role": "Editor",
+                "mimeType": "application/x-finchmark-mdz",
+                "rank": "Owner"
+            }
+        ],
+        "windows": {
+            "nsis": {
+                "installerIcon": "icons/icon.ico",
+                "installMode": "currentUser",
+                "installerHooks": "windows/context-menu.nsh",
+                "languages": [
+                    "English",
+                    "SimpChinese",
+                    "TradChinese",
+                    "Japanese",
+                    "Korean",
+                    "French",
+                    "German",
+                    "Spanish",
+                    "Italian",
+                    "Russian",
+                    "PortugueseBR",
+                    "Polish",
+                    "Dutch",
+                    "Turkish",
+                    "Vietnamese",
+                    "Thai",
+                    "Indonesian",
+                    "Arabic",
+                    "Farsi"
+                ],
+                "displayLanguageSelector": false
+            }
+        }
+    }
+}

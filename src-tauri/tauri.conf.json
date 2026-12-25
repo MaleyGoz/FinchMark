@@ -1,0 +1,51 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "FinchMark",
+    "version": "0.1.0",
+    "identifier": "com.finchmark.app",
+    "build": {
+        "beforeDevCommand": "npm run dev",
+        "devUrl": "http://127.0.0.1:5188",
+        "beforeBuildCommand": "npm run build",
+        "frontendDist": "../dist"
+    },
+    "app": {
+        "windows": [
+            {
+                "title": "FinchMark",
+                "width": 900,
+                "height": 900,
+                "minWidth": 700,
+                "minHeight": 600,
+                "decorations": false,
+                "transparent": false,
+                "resizable": true,
+                "zoomHotkeysEnabled": false,
+                "dragDropEnabled": true,
+                "visible": false
+            }
+        ],
+        "security": {
+            "csp": null,
+            "assetProtocol": {
+                "enable": true,
+                "scope": [
+                    "**"
+                ]
+            }
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": "all",
+        "longDescription": "A clean, simple editor that brings Markdown to everyone — just open, write, save.",
+        "shortDescription": "Simple Markdown editor",
+        "icon": [
+            "icons/32x32.png",
+            "icons/128x128.png",
+            "icons/128x128@2x.png",
+            "icons/icon.icns",
+            "icons/icon.ico"
+        ]
+    }
+}

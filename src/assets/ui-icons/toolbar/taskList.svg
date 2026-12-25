@@ -1,0 +1,16 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="scale(2)">
+    <!-- 已完成：绿底白勾（永远保留原色） -->
+    <circle cx="5.5" cy="6.5" r="4" fill="#18A957" />
+    <path d="M3.5 6.5 L4.9 7.9 L7.7 5" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- 未完成：灰色圆圈（用 currentColor 配合透明度） -->
+    <circle cx="5.5" cy="17.5" r="3.65" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.3" />
+    
+    <!-- 已完成文字横线（用 currentColor 配合透明度） -->
+    <path d="M12 6.5 H22" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" />
+    
+    <!-- 未完成文字横线（用 currentColor） -->
+    <path d="M12 17.5 H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+</svg>

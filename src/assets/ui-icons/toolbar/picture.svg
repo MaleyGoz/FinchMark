@@ -1,0 +1,49 @@
+<svg viewBox="0 -23 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 蓝色背景渐变（左下深蓝到右上亮蓝） -->
+    <linearGradient id="bg-grad" x1="0" y1="214" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1565A8" />
+      <stop offset="100%" stop-color="#3B9BE9" />
+    </linearGradient>
+
+    <!-- 太阳渐变（左下青绿到右上亮青） -->
+    <linearGradient id="sun-grad" x1="40" y1="90" x2="90" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0CBBC0" />
+      <stop offset="100%" stop-color="#52FCFD" />
+    </linearGradient>
+
+    <!-- 山峰渐变（左下深青到右上荧光青） -->
+    <linearGradient id="mountain-grad" x1="15" y1="205" x2="220" y2="65" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09B3B7" />
+      <stop offset="100%" stop-color="#4DFBFC" />
+    </linearGradient>
+
+    <!-- 横向圆角矩形裁剪区 -->
+    <clipPath id="rounded-box">
+      <rect x="0" y="0" width="260" height="214" rx="25" />
+    </clipPath>
+  </defs>
+
+  <g transform="translate(13 10.7) scale(0.9)">
+    <g clip-path="url(#rounded-box)">
+      <!-- 蓝色渐变底板 -->
+      <rect x="0" y="0" width="260" height="214" fill="url(#bg-grad)" />
+
+      <!-- 左上角太阳 -->
+      <circle cx="65" cy="65" r="24.5" fill="url(#sun-grad)" />
+
+      <!-- 双峰山脉轮廓 -->
+      <path d="M 8 193 
+               L 69 132 
+               Q 73.5 127.5 78 132 
+               L 105 159 
+               L 181 83 
+               Q 186.5 77.5 192 83 
+               L 265 156 
+               L 265 220 
+               L 14 220 
+               L 8 205 
+               Q 3.5 199 8 193 Z" fill="url(#mountain-grad)" />
+    </g>
+  </g>
+</svg>

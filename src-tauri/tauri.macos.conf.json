@@ -1,0 +1,77 @@
+{
+    "app": {
+        "windows": [
+            {
+                "title": "FinchMark",
+                "width": 900,
+                "height": 900,
+                "minWidth": 700,
+                "minHeight": 600,
+                "decorations": true,
+                "titleBarStyle": "Overlay",
+                "hiddenTitle": true,
+                "trafficLightPosition": {
+                    "x": 18.0,
+                    "y": 20.0
+                },
+                "transparent": false,
+                "resizable": true,
+                "zoomHotkeysEnabled": false,
+                "dragDropEnabled": true,
+                "visible": false
+            }
+        ]
+    },
+    "bundle": {
+        "resources": {
+            "icons/markdown.icns": "markdown.icns",
+            "icons/markdownZIP.icns": "markdownZIP.icns",
+            ".lproj/ar.lproj": "ar.lproj",
+            ".lproj/de.lproj": "de.lproj",
+            ".lproj/en.lproj": "en.lproj",
+            ".lproj/es.lproj": "es.lproj",
+            ".lproj/fa.lproj": "fa.lproj",
+            ".lproj/fr.lproj": "fr.lproj",
+            ".lproj/hi.lproj": "hi.lproj",
+            ".lproj/id.lproj": "id.lproj",
+            ".lproj/it.lproj": "it.lproj",
+            ".lproj/ja.lproj": "ja.lproj",
+            ".lproj/ko.lproj": "ko.lproj",
+            ".lproj/nl.lproj": "nl.lproj",
+            ".lproj/pl.lproj": "pl.lproj",
+            ".lproj/pt-BR.lproj": "pt-BR.lproj",
+            ".lproj/ru.lproj": "ru.lproj",
+            ".lproj/th.lproj": "th.lproj",
+            ".lproj/tr.lproj": "tr.lproj",
+            ".lproj/vi.lproj": "vi.lproj",
+            ".lproj/zh-Hans.lproj": "zh-Hans.lproj",
+            ".lproj/zh-Hant.lproj": "zh-Hant.lproj"
+        },
+        "fileAssociations": [
+            {
+                "ext": [
+                    "md",
+                    "markdown"
+                ],
+                "name": "Markdown Document",
+                "description": "Markdown text file",
+                "role": "Editor",
+                "mimeType": "text/markdown",
+                "rank": "Default"
+            },
+            {
+                "ext": [
+                    "mdz"
+                ],
+                "name": "FinchMark Document Archive",
+                "description": "ZIP archive containing a Markdown document and its assets folder",
+                "role": "Editor",
+                "mimeType": "application/x-finchmark-mdz",
+                "rank": "Owner"
+            }
+        ],
+        "macOS": {
+            "signingIdentity": "-"
+        }
+    }
+}

@@ -1,0 +1,46 @@
+<svg viewBox="0 -23 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 顶部表头灰色渐变（深灰到浅灰） -->
+    <linearGradient id="table-header-grad" x1="0" y1="65" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8E9AA6" />
+      <stop offset="100%" stop-color="#BCC5CE" />
+    </linearGradient>
+
+    <!-- 表体底板渐变 -->
+    <linearGradient id="table-body-grad" x1="0" y1="214" x2="260" y2="65" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1D6DC" />
+      <stop offset="100%" stop-color="#E4E8ED" />
+    </linearGradient>
+
+    <!-- 外框圆角裁剪路径 -->
+    <clipPath id="table-clip">
+      <rect x="0" y="0" width="260" height="214" rx="25" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#table-clip)" transform="scale(0.9)" transform-origin="130 107">
+    <!-- 浅灰色表体底座 -->
+    <rect x="0" y="0" width="260" height="214" fill="url(#table-body-grad)" />
+
+    <!-- 顶部表头栏 -->
+    <rect x="0" y="0" width="260" height="62" fill="url(#table-header-grad)" />
+
+    <!-- 第一行网格 -->
+    <rect x="24" y="78" width="45" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="83" y="78" width="47" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="144" y="78" width="47" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="205" y="78" width="31" height="32" rx="4" fill="#FFFFFF" />
+
+    <!-- 第二行网格 -->
+    <rect x="24" y="124" width="45" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="83" y="124" width="47" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="144" y="124" width="47" height="32" rx="4" fill="#FFFFFF" />
+    <rect x="205" y="124" width="31" height="32" rx="4" fill="#FFFFFF" />
+
+    <!-- 第三行网格 -->
+    <rect x="24" y="170" width="45" height="26" rx="4" fill="#FFFFFF" />
+    <rect x="83" y="170" width="47" height="26" rx="4" fill="#FFFFFF" />
+    <rect x="144" y="170" width="47" height="26" rx="4" fill="#FFFFFF" />
+    <rect x="205" y="170" width="31" height="26" rx="4" fill="#FFFFFF" />
+  </g>
+</svg>

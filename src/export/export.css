@@ -1,0 +1,1044 @@
+:root {
+  --finch-primary: #db2274;
+  --finch-text-main: #1f2937;
+  --finch-text-secondary: #4b5563;
+  --finch-text-muted: #9ca3af;
+  --finch-border: rgba(128, 128, 128, 0.35);
+  --finch-border-subtle: #e5e7eb;
+  --finch-bg-subtle: #f9fafb;
+  --finch-bg-table-header: #f5f5f6;
+  --finch-border-table: #d1d5dc;
+  --finch-border-table-vertical: #e1e4e9;
+  --finch-font-editor:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Source Han Sans SC",
+    "Noto Sans SC", "PingFang SC", sans-serif;
+  --finch-font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --finch-font-ui:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: var(--finch-text-main);
+  font-family: var(--finch-font-ui);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.finch-export {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  background: #ffffff;
+}
+
+/* ================= .ProseMirror 基础排版 ================= */
+.ProseMirror {
+  font-family: var(--finch-font-editor);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--finch-text-main);
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ProseMirror > :first-child {
+  margin-top: 0 !important;
+}
+
+.ProseMirror > p {
+  margin-top: 0;
+  margin-bottom: 0.2em;
+}
+.ProseMirror p {
+  margin: 0 0 0.8em;
+}
+
+.ProseMirror h1 {
+  font-family: var(--finch-font-editor);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 1.5em !important;
+  margin-bottom: 0.5em;
+}
+.ProseMirror h2 {
+  font-family: var(--finch-font-editor);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.333;
+  letter-spacing: -0.015em;
+  margin-top: 1.35em;
+  margin-bottom: 0.45em;
+}
+.ProseMirror h3 {
+  font-family: var(--finch-font-editor);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+}
+.ProseMirror h4 {
+  font-family: var(--finch-font-editor);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1.1em;
+  margin-bottom: 0.35em;
+}
+.ProseMirror h5 {
+  font-family: var(--finch-font-editor);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+}
+.ProseMirror h6 {
+  font-family: var(--finch-font-editor);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--finch-text-secondary);
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+}
+
+.ProseMirror a {
+  color: #0969da !important;
+  text-decoration: none !important;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+
+.ProseMirror a:hover {
+  text-decoration: underline !important;
+}
+
+.ProseMirror a:visited {
+  color: #0969da !important;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--finch-border-subtle);
+  margin: 24px 0;
+}
+
+/* 行内代码 */
+.ProseMirror code {
+  font-family: var(--finch-font-mono);
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  background: rgba(175, 184, 193, 0.2);
+  border-radius: 4px;
+  color: inherit;
+}
+
+/* ================= 表格 ================= */
+.ProseMirror table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 16px 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--finch-border-subtle);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.ProseMirror table th,
+.ProseMirror table td {
+  padding: 6px 10px;
+  border: 0;
+  border-right: 1px solid var(--finch-border-table-vertical);
+  border-bottom: 1px solid var(--finch-border-table);
+  vertical-align: middle;
+  text-align: start;
+}
+/* 支持 Milkdown GFM 输出的 HTML align 属性（编辑器侧对齐规则见 src/style.css 分区 8） */
+.ProseMirror table th[align="center"],
+.ProseMirror table td[align="center"] {
+  text-align: center !important;
+}
+.ProseMirror table th[align="right"],
+.ProseMirror table td[align="right"] {
+  text-align: right !important;
+}
+.ProseMirror table tr > :last-child {
+  border-right: 0;
+}
+.ProseMirror table tr:last-child > * {
+  border-bottom: 0;
+}
+.ProseMirror table tr:first-child th,
+.ProseMirror table tr:first-child th * {
+  background-color: var(--finch-bg-table-header);
+  color: var(--finch-text-main);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ProseMirror table tr:first-child th {
+  font-weight: 600;
+}
+.ProseMirror table tr:first-child th:first-child {
+  border-top-left-radius: 7px;
+}
+.ProseMirror table tr:first-child th:last-child {
+  border-top-right-radius: 7px;
+}
+.ProseMirror table th > p:first-child,
+.ProseMirror table td > p:first-child {
+  margin-top: 0;
+}
+.ProseMirror table th > p:last-child,
+.ProseMirror table td > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================= 引用（普通引用，Alerts 用独立样式） ================= */
+.ProseMirror blockquote {
+  background: transparent !important;
+  border: 0 !important;
+  border-inline-start: 3px solid var(--finch-border) !important;
+  border-radius: 0 !important;
+  margin-block: 8px !important;
+  margin-inline: 0 !important;
+  padding-block: 4px !important;
+  padding-inline: 16px !important;
+}
+.ProseMirror blockquote::before,
+.ProseMirror blockquote::after {
+  display: none !important;
+  content: none !important;
+}
+.ProseMirror blockquote > p,
+.ProseMirror blockquote > :first-child {
+  margin-top: 0 !important;
+  margin-bottom: 6px;
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  text-indent: 0 !important;
+  line-height: 1.55;
+}
+.ProseMirror blockquote > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ================= 列表 ================= */
+/* 关闭浏览器默认 list-style，用 Milkdown label-wrapper 里的 svg 显示符号 */
+.ProseMirror ul,
+.ProseMirror ol {
+  list-style: none;
+  margin: 0.4em 0;
+  padding-left: 0;
+}
+
+/* li.list-item 用 flex 布局：label-wrapper + children 并排 */
+.ProseMirror li.list-item {
+  display: flex;
+  align-items: flex-start;
+  margin: 0.2em 0;
+}
+
+/* label-wrapper 固定宽度，垂直居中（对应一行文字高度） */
+.ProseMirror li.list-item > .label-wrapper {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  min-height: 1.7em;
+  line-height: 1.7;
+}
+
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* bullet svg 用 1em，跟文字大小一致 */
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.bullet svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* ordered 数字 */
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.ordered {
+  font-size: 0.95em;
+  color: var(--finch-text-secondary);
+}
+
+/* children 占剩余宽度 */
+.ProseMirror li.list-item > .children {
+  flex: 1;
+  min-width: 0;
+}
+
+/* children 里 content-dom 的段落去 margin */
+.ProseMirror li.list-item .content-dom > p {
+  margin: 0;
+}
+
+/* 嵌套列表：content-dom 里的 ul/ol 缩进一层 */
+.ProseMirror li.list-item .content-dom ul,
+.ProseMirror li.list-item .content-dom ol {
+  margin: 0.2em 0;
+  padding-left: 1em;
+}
+
+/* ================= 任务清单（复用 taskList.ts 的视觉） ================= */
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.checked > svg,
+.ProseMirror
+  li.list-item
+  > .label-wrapper
+  .milkdown-icon.label.unchecked
+  > svg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.checked,
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.unchecked {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 20px 20px;
+  box-shadow: none !important;
+}
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.unchecked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%239ca3af' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+.ProseMirror li.list-item > .label-wrapper .milkdown-icon.label.checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2316a34a'/%3E%3Cpath d='M7.2 12.3L10.4 15.5L17.1 8.6' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-radius: 9999px;
+  box-shadow: none !important;
+}
+.ProseMirror
+  li.list-item:has(> .label-wrapper .milkdown-icon.label.checked)
+  > .children
+  > .content-dom
+  > p,
+.ProseMirror
+  li.list-item:has(> .label-wrapper .milkdown-icon.label.checked)
+  > .children
+  > p {
+  color: color-mix(in srgb, currentColor 70%, transparent) !important;
+}
+
+/* ================= Stack 清单（复用 stackList.ts 的视觉） ================= */
+.ProseMirror [data-finch-stack-item="true"] {
+  position: relative;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  line-height: 1.7;
+}
+.ProseMirror [data-finch-stack-item="true"] + [data-finch-stack-item="true"] {
+  margin-top: 0 !important;
+}
+.ProseMirror .finch-stack-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  vertical-align: -0.35em;
+  line-height: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 18px;
+  box-shadow: none !important;
+  user-select: none;
+}
+.ProseMirror .finch-stack-badge[data-checked="false"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%239ca3af' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+.ProseMirror .finch-stack-badge[data-checked="true"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2316a34a'/%3E%3Cpath d='M7.2 12.3L10.4 15.5L17.1 8.6' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-radius: 9999px;
+  box-shadow: none !important;
+}
+.ProseMirror [data-finch-stack-item="true"][data-checked="true"] {
+  color: color-mix(in srgb, currentColor 70%, transparent) !important;
+}
+
+/* ================= Alerts（5 种类型，浅色） ================= */
+.finch-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px 0;
+  padding: 0;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.finch-alert-header svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.ProseMirror blockquote[data-finch-alert="note"] {
+  border-inline-start-color: #0969da !important;
+}
+.ProseMirror blockquote[data-finch-alert="note"] .finch-alert-header {
+  color: #0969da;
+}
+.ProseMirror blockquote[data-finch-alert="tip"] {
+  border-inline-start-color: #1a7f37 !important;
+}
+.ProseMirror blockquote[data-finch-alert="tip"] .finch-alert-header {
+  color: #1a7f37;
+}
+.ProseMirror blockquote[data-finch-alert="important"] {
+  border-inline-start-color: #8250df !important;
+}
+.ProseMirror blockquote[data-finch-alert="important"] .finch-alert-header {
+  color: #8250df;
+}
+.ProseMirror blockquote[data-finch-alert="warning"] {
+  border-inline-start-color: #9a6700 !important;
+}
+.ProseMirror blockquote[data-finch-alert="warning"] .finch-alert-header {
+  color: #9a6700;
+}
+.ProseMirror blockquote[data-finch-alert="caution"] {
+  border-inline-start-color: #cf222e !important;
+}
+.ProseMirror blockquote[data-finch-alert="caution"] .finch-alert-header {
+  color: #cf222e;
+}
+
+/* ================= Math（容器样式，KaTeX 内容由 CDN CSS 渲染） ================= */
+.ProseMirror .fm-math-inline-node {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 1px 4px;
+  margin-right: 2px;
+  border-radius: 4px;
+  user-select: none;
+  overflow-y: clip;
+}
+.ProseMirror .fm-math-block-node {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--finch-border-subtle, rgba(128, 128, 128, 0.2));
+  border-radius: 8px;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: clip;
+}
+.ProseMirror .fm-math-inline-empty {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--finch-bg-subtle, rgba(128, 128, 128, 0.14));
+  color: var(--finch-text-muted, #888888);
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.ProseMirror .fm-math-block-empty {
+  color: var(--finch-text-muted, #888888);
+  font-size: 13px;
+  padding: 12px;
+  text-align: center;
+}
+.ProseMirror .fm-math-fallback {
+  color: #d44;
+  background: rgba(221, 68, 68, 0.08);
+  padding: 0 4px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+/* ================= Mermaid（SVG 已内联，容器样式复用 mermaid.ts） ================= */
+.ProseMirror .finch-mermaid-preview {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--finch-border-subtle, rgba(128, 128, 128, 0.2));
+  border-radius: 8px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ProseMirror .finch-mermaid-preview svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.ProseMirror .finch-mermaid-preview pre.mermaid-fallback {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--finch-text-muted);
+}
+
+/* ================= 代码块（保留 CM DOM，颜色已内联到 span style） ================= */
+.ProseMirror .milkdown-code-block {
+  position: relative !important;
+  background-color: #f7f9fc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin: 12px 0 !important;
+  overflow: visible !important;
+  font-family:
+    "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, Monaco,
+    "Courier New", monospace, "PingFang SC", "Microsoft YaHei" !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.ProseMirror .milkdown-code-block .codemirror-host,
+.ProseMirror .milkdown-code-block .cm-editor,
+.ProseMirror .milkdown-code-block .cm-scroller,
+.ProseMirror .milkdown-code-block .cm-content {
+  background: transparent !important;
+  background-color: transparent !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+}
+.ProseMirror .milkdown-code-block .codemirror-host,
+.ProseMirror .milkdown-code-block .cm-editor,
+.ProseMirror .milkdown-code-block .cm-scroller,
+.ProseMirror .milkdown-code-block .cm-content,
+.ProseMirror .milkdown-code-block .cm-gutters {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.ProseMirror .milkdown-code-block .cm-foldGutter {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  pointer-events: none !important;
+}
+.ProseMirror .milkdown-code-block .cm-gutters,
+.ProseMirror .milkdown-code-block .cm-gutter,
+.ProseMirror .milkdown-code-block .cm-gutterElement,
+.ProseMirror .milkdown-code-block .cm-gutterElement.cm-activeLineGutter,
+.ProseMirror .milkdown-code-block .cm-lineNumbers .cm-activeLineGutter,
+.ProseMirror .milkdown-code-block .cm-foldGutter .cm-activeLineGutter,
+.ProseMirror .milkdown-code-block .cm-line.cm-activeLine,
+.ProseMirror .milkdown-code-block .cm-activeLine {
+  background: transparent !important;
+  background-color: transparent !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+}
+.ProseMirror .milkdown-code-block .cm-lineNumbers {
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+  margin-right: 10px !important;
+  padding-right: 6px !important;
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+}
+.ProseMirror .milkdown-code-block .cm-scroller {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  overflow-x: hidden !important;
+  font-family: inherit !important;
+}
+.ProseMirror .milkdown-code-block .cm-gutters {
+  flex-shrink: 0 !important;
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+.ProseMirror .milkdown-code-block .cm-gutter {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.ProseMirror .milkdown-code-block .cm-content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 0 0 4px !important;
+}
+.ProseMirror .milkdown-code-block .cm-content {
+  color: #000000 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  font-family: inherit !important;
+}
+.ProseMirror .milkdown-code-block .cm-line {
+  color: inherit;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  background: transparent !important;
+  line-height: 1.4 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  font-family: inherit !important;
+}
+.ProseMirror .milkdown-code-block,
+.ProseMirror .milkdown-code-block * {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-font-smoothing: auto !important;
+}
+
+/* ================= HTML 扩展 ================= */
+.ProseMirror .finch-html-tag-hidden {
+  display: none !important;
+}
+.ProseMirror .finch-html-inline-break::after {
+  content: "\A";
+  white-space: pre;
+}
+.ProseMirror .finch-html-inner-kbd {
+  display: inline-block;
+  vertical-align: -0.06em;
+  line-height: 1.2;
+  font-family: var(
+    --finch-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace
+  );
+  font-size: 0.84em;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.08);
+}
+.ProseMirror .finch-html-inner-u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ProseMirror .finch-html-inner-ins {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: rgba(34, 197, 94, 0.14);
+  border-radius: 2px;
+}
+.ProseMirror .finch-html-inner-del,
+.ProseMirror .finch-html-inner-s {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+.ProseMirror .finch-html-inner-mark {
+  background: rgba(250, 204, 21, 0.36);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.ProseMirror .finch-html-inner-sub {
+  font-size: 0.75em;
+  vertical-align: sub;
+}
+.ProseMirror .finch-html-inner-sup {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+.ProseMirror .finch-html-inner-span {
+  border-radius: 2px;
+}
+.ProseMirror .finch-html-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border-left: 2px solid rgba(128, 128, 128, 0.35);
+  font-weight: 600;
+  font-size: 0.92em;
+  line-height: 1.4;
+  background: rgba(128, 128, 128, 0.07);
+}
+
+/* ================= 图片（默认 screen：与编辑器一致） ================= */
+.ProseMirror .milkdown-image-block {
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.ProseMirror .image-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  border-radius: 8px;
+}
+.ProseMirror .image-wrapper .image-container {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+}
+.ProseMirror .image-wrapper img,
+.ProseMirror img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.ProseMirror .image-wrapper .image-container img:not([width]) {
+  width: 100%;
+}
+.ProseMirror .image-wrapper .image-container img[width] {
+  width: auto;
+  height: auto;
+}
+.ProseMirror .image-caption {
+  font-size: 13px;
+  color: var(--finch-text-secondary);
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ================= 脚注（与编辑器视觉一致） ================= */
+.ProseMirror sup.footnote-ref {
+  display: inline;
+  margin: 0 2px;
+  padding: 0 2px;
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: super;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.ProseMirror sup.footnote-ref a,
+.ProseMirror sup.footnote-ref a:link,
+.ProseMirror sup.footnote-ref a:visited,
+.ProseMirror sup.footnote-ref a:hover,
+.ProseMirror sup.footnote-ref a:active {
+  color: #0db3db !important;
+  text-decoration: none !important;
+}
+.ProseMirror .footnote-item {
+  margin: 6px 0;
+  padding: 2px 4px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--finch-text-main);
+  opacity: 0.9;
+}
+.ProseMirror .footnote-label {
+  font-weight: 600;
+  user-select: none;
+  unicode-bidi: isolate;
+}
+.ProseMirror .footnote-item[dir="rtl"] .footnote-label {
+  direction: rtl;
+}
+.ProseMirror .footnote-content p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+.ProseMirror .footnote-backref,
+.ProseMirror .footnote-backref:link,
+.ProseMirror .footnote-backref:visited,
+.ProseMirror .footnote-backref:hover,
+.ProseMirror .footnote-backref:active {
+  color: #0db3db !important;
+  text-decoration: none !important;
+  margin-inline-start: 4px;
+  font-size: 0.9em;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ================= 代码块右上角常驻工具区 ================= */
+.ProseMirror .milkdown-code-block .finch-code-tools {
+  position: absolute !important;
+  top: 8px !important;
+  right: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+.ProseMirror .milkdown-code-block .finch-code-tools > * {
+  pointer-events: auto !important;
+}
+
+.ProseMirror .finch-code-lang {
+  font-size: 12px;
+  line-height: 1;
+  color: #64748b;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ProseMirror .finch-code-copy-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.ProseMirror .finch-code-copy-btn .finch-copy-icon,
+.ProseMirror .finch-code-copy-btn .finch-check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  line-height: 0;
+}
+
+.ProseMirror .finch-code-copy-btn .finch-check-icon {
+  display: none;
+}
+
+.ProseMirror .finch-code-copy-btn.is-copied .finch-copy-icon {
+  display: none;
+}
+
+.ProseMirror .finch-code-copy-btn.is-copied .finch-check-icon {
+  display: inline-flex;
+}
+
+.ProseMirror .finch-code-copy-btn svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ================= 未挂载 CodeMirror 的占位代码块降级样式 ================= */
+.ProseMirror .milkdown-code-block pre.milkdown-code-block-placeholder {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: 1.4 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+.ProseMirror .milkdown-code-block pre.milkdown-code-block-placeholder code {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: 1.4 !important;
+  color: #1a1a1a !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* ================= placeholder 代码块：CM 同款结构 + 行号 + lezer 高亮 ================= */
+.ProseMirror .milkdown-code-block .finch-placeholder-lines {
+  padding: 0 !important;
+  color: #1a1a1a !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: 1.4 !important;
+}
+
+.ProseMirror .milkdown-code-block .finch-placeholder-lines > .cm-line {
+  display: flex !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  background: transparent !important;
+  line-height: 1.4 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+.ProseMirror
+  .milkdown-code-block
+  .finch-placeholder-lines
+  > .cm-line
+  > .finch-line-num {
+  flex: 0 0 auto !important;
+  width: calc(var(--finch-ln-digits, 2) * 1ch + 12px) !important;
+  white-space: nowrap !important;
+  margin-right: 10px !important;
+  padding-right: 6px !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+  line-height: 19.6px !important;
+  text-align: right !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+}
+
+.ProseMirror
+  .milkdown-code-block
+  .finch-placeholder-lines
+  > .cm-line
+  > .finch-line-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  line-height: 1.4 !important;
+}
+
+/* ================= PDF 打印样式 ================= */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .finch-export {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .finch-export .ProseMirror {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  .finch-export .ProseMirror > :first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  .finch-export * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .finch-code-copy-btn,
+  .footnote-backref {
+    display: none !important;
+  }
+  img,
+  figure,
+  .finch-mermaid-preview,
+  .fm-math-block-node,
+  .markdown-alert,
+  .footnote-item,
+  table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table thead {
+    display: table-header-group;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* 图片：block 布局覆盖（ferri-pdf 的 flex 处理有 bug，会把宽度算成 0） */
+  .ProseMirror .milkdown-image-block {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .ProseMirror .image-wrapper {
+    display: block !important;
+    text-align: center !important;
+  }
+  .ProseMirror .image-wrapper .image-container {
+    display: block !important;
+    text-align: center !important;
+  }
+  .ProseMirror .image-wrapper img,
+  .ProseMirror img {
+    margin: 0 auto !important;
+  }
+
+  /* PDF 专用：行内代码字体
+     ferri-pdf 的字体匹配机制是"列表里第一个能加载的字体就停止"。
+     --finch-font-mono 在 Windows 上会命中 Consolas（不含中文字形）→ 中文 tofu。
+     把中文字体放最前，Consolas 退到中文字体之后（英文也会用微软雅黑，非等宽，
+     但至少能正确显示）。只影响 PDF，HTML 屏幕浏览不受影响。 */
+  .ProseMirror code {
+    font-family:
+      "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+      "Source Han Sans SC", "Noto Sans SC", ui-monospace, SFMono-Regular,
+      "SF Mono", Menlo, Monaco, Consolas, monospace !important;
+  }
+}
+
+/* ============================================================================ */
+/* RTL 双向隔离：导出时保留编辑器内的强制 LTR 内容                              */
+/* ============================================================================ */
+
+.ProseMirror code,
+.ProseMirror .fm-math-inline-node,
+.ProseMirror .fm-math-inline-empty,
+.ProseMirror .fm-math-block-node,
+.ProseMirror .fm-math-fallback,
+.ProseMirror .milkdown-code-block,
+.ProseMirror .finch-mermaid-preview,
+.ProseMirror .finch-stack-marker-raw,
+.ProseMirror .finch-stack-badge,
+.ProseMirror .finch-alert-header,
+.ProseMirror sup.footnote-ref,
+.ProseMirror .footnote-backref,
+.ProseMirror .finch-html-inner-kbd,
+.ProseMirror .finch-html-inner-sub,
+.ProseMirror .finch-html-inner-sup,
+.ProseMirror .finch-html-inner-mark,
+.ProseMirror .finch-html-summary-bar,
+.ProseMirror table {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

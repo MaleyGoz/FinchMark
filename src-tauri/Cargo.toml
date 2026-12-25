@@ -1,0 +1,61 @@
+[package]
+name = "finchmark"
+version = "0.1.0"
+description = "A clean, simple editor that brings Markdown to everyone — just open, write, save."
+authors = ["MaleyGoz"]
+edition = "2024"
+license = "MIT"
+
+[lib]
+name = "finchmark_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-os = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+aes-gcm = "0.11"
+rand = "0.10"
+base64 = "0.23"
+zip = "2"
+tauri-plugin-clipboard-manager = "2.5.0"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+ferri-pdf = "0.3"
+[patch.crates-io]
+ferri-pdf = { path = "vendor/ferri-pdf" }
+
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_Security_Cryptography",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+] }
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+heic-rs = "0.1"
+
+[profile.dev.package."image"]
+opt-level = 3
+
+[profile.dev.package."heic-rs"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

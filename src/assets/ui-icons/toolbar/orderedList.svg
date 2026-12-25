@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Ordered list numbers -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">
+    <text x="8" y="15">1</text>
+    <text x="8" y="27">2</text>
+    <text x="8" y="39">3</text>
+  </g>
+  <!-- Text lines -->
+  <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+    <line x1="18" y1="12" x2="41" y2="12"/>
+    <line x1="18" y1="24" x2="41" y2="24"/>
+    <line x1="18" y1="36" x2="41" y2="36"/>
+  </g>
+</svg>
