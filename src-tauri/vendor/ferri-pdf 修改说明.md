@@ -71,10 +71,10 @@ fn embeds_instance(
     _face: &ttf_parser::Face<'_>,
     _variations: &[FontVariation],
 ) -> bool {
-    // 跳过全量 subset 预检查：
-    // - 系统可变字体（Noto Sans SC 等）在非默认 variation 下 subset 要 6s/次
-    // - 实际 encode 阶段 writer 会做真正的 subset（writer::encode 里）
-    // - 如果字体不可 embed，encode 阶段会报错（可接受的降级）
-    let family = self.face(id).map(|e| e.descriptor.family.clone())修改;
+        // 跳过全量 subset 预检查：
+        // - 系统可变字体（如 Noto Sans SC）在非默认 variation 下 subset 每次要 6s
+        // - 实际 encode 阶段 writer 会做真正的 subset（writer::encode）
+        // - 若字体不可 embed，encode 阶段会报错（可接受降级）
+        true
 }
 ```
