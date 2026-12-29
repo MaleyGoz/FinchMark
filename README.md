@@ -12,7 +12,9 @@
   <a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://github.com/MaleyGoz/FinchMark/releases/latest">Download</a>
 </p>
 
-https://github.com/user-attachments/assets/fae2f786-7713-4b34-9442-64e0876b050c
+<p align="center">
+  <img src="./README.assets/Demo/Demo.gif" alt="FinchMark Demo" width="800" />
+</p>
 
 <p align="center">
   <img src="./README.assets/screenshot-win-en-US.png" alt="FinchMark Windows Preview" width="800" />
