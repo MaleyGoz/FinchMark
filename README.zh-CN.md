@@ -16,18 +16,6 @@
   <img src="./README.assets/Demo/Demo-zh_CN.gif" alt="FinchMark 演示" width="800" />
 </p>
 
-<p align="center">
-  <img src="./README.assets/screenshot-win-zh-CN.png" alt="FinchMark Windows 预览" width="800" />
-  <br />
-  <sub>Windows 界面预览</sub>
-</p>
-
-<p align="center">
-  <img src="./README.assets/screenshot-mac-zh-CN.png" alt="FinchMark macOS 预览" width="800" />
-  <br />
-  <sub>macOS 界面预览</sub>
-</p>
-
 ---
 
 ## 为什么存在

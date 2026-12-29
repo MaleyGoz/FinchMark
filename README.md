@@ -16,18 +16,6 @@
   <img src="./README.assets/Demo/Demo.gif" alt="FinchMark Demo" width="800" />
 </p>
 
-<p align="center">
-  <img src="./README.assets/screenshot-win-en-US.png" alt="FinchMark Windows Preview" width="800" />
-  <br />
-  <sub>Windows UI Preview</sub>
-</p>
-
-<p align="center">
-  <img src="./README.assets/screenshot-mac-en-US.png" alt="FinchMark macOS Preview" width="800" />
-  <br />
-  <sub>macOS UI Preview</sub>
-</p>
-
 ---
 
 ## Why It Exists
